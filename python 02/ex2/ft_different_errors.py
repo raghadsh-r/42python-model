@@ -1,24 +1,48 @@
-def input_temperature(temp_str: str) -> int:
-    temp = int(temp_str)
-    if temp < 0:
-        raise ValueError(f"{temp}°C is too cold for plants (min 0°C)")
-    if temp > 40:
-        raise ValueError(f"{temp}°C is too hot for plants (max 40°C)")
-    return temp
-
-def test_temperature() -> None:
-    test = ['25', 'abc', '100', '-50']
-    for i in test:
-        print(f"Input data is '{i}'")
-        try :
-            x = input_temperature(i)
-            print(f"Temperature is now {x}°C")
-            print()
+def garden_operations(operation_number):
+    if operation_number == 0:
+        try:
+            int("abc")
         except ValueError as e:
-            print(f"Caught input_temperature error: {e}")
-            print()
-    print("All tests completed - program didn't crash!")
+            print(f"Caught ValueError: {e}")
+    elif operation_number == 1:
+        try:
+            x = 10/0
+        except ZeroDivisionError as e:
+            print(f"Caught ZeroDivisionError: {e}")
+    elif operation_number == 2:
+        try:
+            x = open("raghad.txt","r")
+        except FileNotFoundError as e:
+            print(f"Caught FileNotFoundError: {e}")
+    elif operation_number == 3:
+        try:
+            x = 3 + "raghad"
+        except TypeError as e:
+            print(f"Caught TypeError: {e}")
+    else:
+        print("Operation completed successfully")
+        
+def test_error_types():
+    op = [0,1,2,3,4]
+    for i in op:
+        print("Testing operation",i)
+        garden_operations(i) 
+    print()
+    print("All error types tested successfully!")
+    try :
+        number=int(input("input what you want"))
+        x = number/0
+    except ValueError as e:
+        print(f"Caught ValueError: {e}")
+    except ZeroDivisionError as e:
+        print(f"Caught ZeroDivisionError: {e}")
+
+    try:
+        number=int(input("input what you want"))
+        x = number/0
+    except(ValueError, ZeroDivisionError) as e:
+            print(f"Caught Error: {e}")
 
 if __name__ =="__main__":
-    print("=== Garden Temperature ===")
-    test_temperature()
+    print("=== Garden Error Types Demo ===")
+    test_error_types()
